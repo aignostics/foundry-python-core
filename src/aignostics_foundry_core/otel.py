@@ -80,7 +80,7 @@ if TYPE_CHECKING:
     import fastapi
     from loguru import Message, Record
     from opentelemetry.instrumentation.instrumentor import BaseInstrumentor
-    from opentelemetry.sdk._logs import LoggingHandler  # pyright: ignore[reportPrivateImportUsage]
+    from opentelemetry.instrumentation.logging.handler import LoggingHandler
     from opentelemetry.sdk.resources import Resource
 
     from aignostics_foundry_core.foundry import FoundryContext
@@ -548,20 +548,15 @@ def _otel_logs_initialize(
         level: Minimum loguru level name for the OTLP log sink.
         log_filter: Optional service filter; ``None`` keeps all records.
     """
-    # opentelemetry-python's logs API is still under a leading-underscore module path
-    # even in stable releases (see open-telemetry/opentelemetry-python#3565) — noqa/
-    # pyright-ignore below are for that upstream naming, not our own code.
-    from opentelemetry import _logs as logs  # ruff: ignore[import-outside-top-level, import-private-name]
+    from opentelemetry import logs  # ruff: ignore[import-outside-top-level]
     from opentelemetry.exporter.otlp.proto.grpc._log_exporter import (  # ruff: ignore[import-outside-top-level, import-private-name]
         OTLPLogExporter,
     )
-    from opentelemetry.sdk._logs import (  # ruff: ignore[import-outside-top-level, import-private-name]
-        LoggerProvider,  # pyright: ignore[reportPrivateImportUsage]
-        LoggingHandler,  # pyright: ignore[reportPrivateImportUsage]
+    from opentelemetry.instrumentation.logging.handler import (  # ruff: ignore[import-outside-top-level]
+        LoggingHandler,
     )
-    from opentelemetry.sdk._logs.export import (  # ruff: ignore[import-outside-top-level, import-private-name]
-        BatchLogRecordProcessor,  # pyright: ignore[reportPrivateImportUsage]
-    )
+    from opentelemetry.sdk.logs import LoggerProvider  # ruff: ignore[import-outside-top-level]
+    from opentelemetry.sdk.logs.export import BatchLogRecordProcessor  # ruff: ignore[import-outside-top-level]
 
     if isinstance(logs.get_logger_provider(), LoggerProvider):
         logger.trace("OTel LoggerProvider already registered, skipping re-initialization.")

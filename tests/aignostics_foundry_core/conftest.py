@@ -10,7 +10,7 @@ from unittest.mock import MagicMock, patch
 
 import pytest
 from loguru import logger
-from opentelemetry.sdk._logs.export import InMemoryLogRecordExporter
+from opentelemetry.sdk.logs.export import InMemoryLogRecordExporter
 
 from aignostics_foundry_core.log import InterceptHandler
 from tests.conftest import TEST_PROJECT_PREFIX
@@ -18,7 +18,7 @@ from tests.conftest import TEST_PROJECT_PREFIX
 if TYPE_CHECKING:
     from collections.abc import Generator
 
-    from opentelemetry.sdk._logs import LoggerProvider  # pyright: ignore[reportPrivateImportUsage]
+    from opentelemetry.sdk.logs import LoggerProvider
 
 _OTEL_PREFIX = f"{TEST_PROJECT_PREFIX}OTEL_"
 _OTLP_ENDPOINT = "https://otel-gateway.example.com:4317"
@@ -74,7 +74,7 @@ class OtlpLogCapture:
 
         Args:
             exporter: The exporter that the ``LoggerProvider`` sends batches to.
-            set_logger_provider: The patched ``opentelemetry._logs.set_logger_provider``.
+            set_logger_provider: The patched ``opentelemetry.logs.set_logger_provider``.
         """
         self._exporter = exporter
         self._set_logger_provider = set_logger_provider
@@ -121,7 +121,7 @@ def otlp_log_exporter(monkeypatch: pytest.MonkeyPatch) -> Generator[OtlpLogCaptu
     with (
         stdlib_logging_restored(),
         patch("opentelemetry.exporter.otlp.proto.grpc._log_exporter.OTLPLogExporter", return_value=exporter),
-        patch("opentelemetry._logs.set_logger_provider") as set_logger_provider,
+        patch("opentelemetry.logs.set_logger_provider") as set_logger_provider,
     ):
         capture = OtlpLogCapture(exporter, set_logger_provider)
         try:
