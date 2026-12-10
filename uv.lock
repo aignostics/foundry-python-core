@@ -104,7 +104,7 @@ requires-dist = [
     { name = "opentelemetry-instrumentation-httpx", specifier = ">=0.48b0,<1" },
     { name = "opentelemetry-instrumentation-sqlalchemy", specifier = ">=0.48b0,<1" },
     { name = "opentelemetry-resourcedetector-gcp", specifier = ">=1.12.0a0,<2" },
-    { name = "opentelemetry-sdk", specifier = ">=1.27,<2" },
+    { name = "opentelemetry-sdk", specifier = ">=1.27,<1.46" },
     { name = "platformdirs", specifier = ">=4,<5" },
     { name = "psutil", specifier = ">=6" },
     { name = "pydantic", specifier = ">=2,<3" },
