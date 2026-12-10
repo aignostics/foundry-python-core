@@ -13,7 +13,7 @@ This project was scaffolded using [foundry-python](https://github.com/aignostics
 |----------|-------|
 | **Code Quality** | [Ruff](https://github.com/astral-sh/ruff) (linting), [PyRight](https://github.com/microsoft/pyright) (type checking) |
 | **Git Hooks** | [pre-commit](https://pre-commit.com/), [detect-secrets](https://github.com/Yelp/detect-secrets), [pygrep](https://github.com/pre-commit/pygrep-hooks), [Commitizen](https://commitizen-tools.github.io/commitizen/) |
-| **Testing** | [pytest](https://docs.pytest.org/) (parallel execution), [Nox](https://nox.thea.codes/) (matrix testing), [Codecov](https://codecov.io/) (coverage) |
+| **Testing** | [pytest](https://docs.pytest.org/) (parallel execution), [Nox](https://nox.thea.codes/) (matrix testing) |
 | **CI/CD** | [GitHub Actions](https://github.com/features/actions) (workflows), [act](https://github.com/nektos/act) (local testing) |
 | **Security** | [SonarQube](https://www.sonarsource.com/products/sonarcloud), [pip-audit](https://pypi.org/project/pip-audit/), [trivy](https://trivy.dev/), [Dependabot](https://docs.github.com/en/code-security/getting-started/dependabot-quickstart-guide) |
 | **Dependencies** | [Renovate](https://github.com/renovatebot/renovate) (updates), [pip-licenses](https://pypi.org/project/pip-licenses/) (compliance) |
@@ -44,7 +44,6 @@ All tests should pass. If not, run `mise run install` first.
 | [Google Artifact Registry](#google-artifact-registry) | Package publishing | |
 | [SonarCloud](#sonarcloud) | Code quality analysis | |
 | [Renovate](#renovate) | Dependency updates | |
-| [CodeCov Badge](#codecov-badge) | Coverage badge | |
 | [Sentry](#sentry--advanced-setup) | Error monitoring | |
 | [Repository Polish](#repository-polish) | Discoverability | |
 | [Slack Release Notifications](#slack-release-notifications) | Release notifications | |
@@ -86,14 +85,6 @@ All tests should pass. If not, run `mise run install` first.
 4. For private repositories — update the quality badge in `README.md`:
     * Go to https://sonarcloud.io/project/information?id=aignostics_foundry-python-core, scroll to **Badges**, copy the token from the URL, replace `SONAR_BADGE_TOKEN` in your `README.md`
 
-### CodeCov Badge
-
-For private repositories, the badge URL requires a token:
-
-1. Go to https://app.codecov.io/gh/aignostics/foundry-python-core/config/badge
-2. Under "Embed via API", copy the token value from the URL
-3. In your `README.md`, replace `CODECOV_BADGE_TOKEN` with the copied token
-
 ---
 
 ## After Merging — Complete the Setup
@@ -110,7 +101,6 @@ These services are active automatically at the organisation level:
 | [Sentry](https://sentry.io/) | Error monitoring | Org-level integration; scans PRs automatically |
 | [Ox Security](https://app.ox.security/) | Supply chain security | Org-level integration; scans PRs automatically |
 | [CodeQL](https://github.com/aignostics/foundry-python-core/security/code-scanning) | Static security analysis | Runs weekly (Tuesdays 3:22 AM UTC) via included workflow |
-| [CodeCov](https://app.codecov.io/gh/aignostics/foundry-python-core) | Coverage tracking & PR comments | Org-level; coverage uploads automatic |
 | [Dependabot](https://github.com/aignostics/foundry-python-core/settings/security_analysis) | Dependency vulnerability alerts | Enabled by default via enterprise policy |
 | [Claude Code](https://github.com/aignostics/foundry-python-core/actions) | AI-powered PR reviews (`claude` label) | Workload identity federation through the `ANTHROPIC_*` Actions variables; org-wide for private and internal repositories, set on the repository for public ones |
 

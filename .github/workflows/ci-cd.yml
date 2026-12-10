@@ -49,7 +49,6 @@ jobs:
     permissions:
       attestations: write
       contents: read
-      id-token: write
       packages: write
     secrets:
       SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}

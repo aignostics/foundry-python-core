@@ -19,7 +19,6 @@ jobs:
     permissions:
       attestations: write
       contents: read
-      id-token: write
       packages: write
     steps:
       - name: Checkout
@@ -195,20 +194,6 @@ jobs:
           else
             echo "INFO: No BetterStack heartbeat URL configured, skipped heartbeat notification."
           fi
-
-      - name: Upload coverage reports to Codecov
-        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
-        if: ${{ !cancelled() && (env.GITHUB_WORKFLOW_RUNTIME != 'ACT') }}
-        with:
-          use_oidc: true
-          slug: aignostics/foundry-python-core
-
-      - name: Upload test results to Codecov
-        if: ${{ !cancelled() && (env.GITHUB_WORKFLOW_RUNTIME != 'ACT') }}
-        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
-        with:
-          use_oidc: true
-          report_type: test_results
 
       - name: SonarQube Scan
         if: ${{ !cancelled() && (env.GITHUB_WORKFLOW_RUNTIME != 'ACT') }}
