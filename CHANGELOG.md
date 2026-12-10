@@ -1,3 +1,16 @@
+## v0.18.1 (2026-12-10)
+
+### Fix
+
+- **otel**: support opentelemetry-sdk 1.46 ([e31f717](https://github.com/aignostics/foundry-python-core/commit/e31f717bb49bd355cc2ec56f45928fd132551bd2))
+- **deps**: cap opentelemetry-sdk below 1.46 ([421c589](https://github.com/aignostics/foundry-python-core/commit/421c589ee10fdb96686e856b71c31eda21d1f69d))
+- **deps**: upgrade filelock to 4.3.3 ([31efcf3](https://github.com/aignostics/foundry-python-core/commit/31efcf3c6d98c415808b57f96fa5f95701a9fe82))
+- **deps**: update dependency nicegui to v4 (#157) ([c8e8f00](https://github.com/aignostics/foundry-python-core/commit/c8e8f00a4c93ed1b26db32ea31e4cb42382fd471))
+- **deps**: bump authlib, joserfc, msgpack to clear audit CVEs (#139) ([2467d43](https://github.com/aignostics/foundry-python-core/commit/2467d43b1ba72060a6e5f0aa23315a6f4374896d))
+- **deps**: bump authlib and msgpack to clear audit CVEs (#137) ([e976731](https://github.com/aignostics/foundry-python-core/commit/e9767314eb64c5c0b0a5e86a57786853fa5f5bb9))
+- **deps**: upgrade locked packages with known advisories (#133) ([9b6151f](https://github.com/aignostics/foundry-python-core/commit/9b6151f370c2478b721f6c4fc0757703d8a632b9))
+- **deps**: distrust compromised eMudhra intermediates (#129) ([9ce79c9](https://github.com/aignostics/foundry-python-core/commit/9ce79c94c550e9bce62cc6bce09f4e21ed000766))
+
 ## v0.18.0 (2026-09-28)
 
 ### BREAKING CHANGE
