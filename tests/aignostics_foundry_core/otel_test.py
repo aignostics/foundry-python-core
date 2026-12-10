@@ -33,7 +33,7 @@ _OTEL_EXPORTER_OTLP_CERTIFICATE = "OTEL_EXPORTER_OTLP_CERTIFICATE"
 _OTEL_SERVICE_NAME = "OTEL_SERVICE_NAME"
 _TRACE_SET_TRACER_PROVIDER = "opentelemetry.trace.set_tracer_provider"
 _METRICS_SET_METER_PROVIDER = "opentelemetry.metrics.set_meter_provider"
-_LOGS_SET_LOGGER_PROVIDER = "opentelemetry._logs.set_logger_provider"
+_LOGS_SET_LOGGER_PROVIDER = "opentelemetry.logs.set_logger_provider"
 _OTEL_INSTRUMENTORS_APPLY = "aignostics_foundry_core.otel._otel_instrumentors_apply"
 
 
@@ -397,10 +397,10 @@ class TestOtelProviderReinitGuards:
 
     def test_logs_initialize_noops_when_already_registered(self) -> None:
         """_otel_logs_initialize doesn't re-register when a real LoggerProvider exists."""
-        from opentelemetry.sdk._logs import LoggerProvider
+        from opentelemetry.sdk.logs import LoggerProvider
 
         with (
-            patch("opentelemetry._logs.get_logger_provider", return_value=LoggerProvider()),
+            patch("opentelemetry.logs.get_logger_provider", return_value=LoggerProvider()),
             patch(_LOGS_SET_LOGGER_PROVIDER) as mock_set,
             patch(_LOGURU_LOGGER_ADD) as mock_add,
         ):
@@ -473,8 +473,9 @@ _BOUND_FIELD_VALUE = "abc"
 
 def _make_wired_otel_log_handler() -> tuple[object, object]:
     """Build a real OTel LoggingHandler wired to an in-memory exporter."""
-    from opentelemetry.sdk._logs import LoggerProvider, LoggingHandler
-    from opentelemetry.sdk._logs.export import InMemoryLogRecordExporter, SimpleLogRecordProcessor
+    from opentelemetry.instrumentation.logging.handler import LoggingHandler
+    from opentelemetry.sdk.logs import LoggerProvider
+    from opentelemetry.sdk.logs.export import InMemoryLogRecordExporter, SimpleLogRecordProcessor
 
     exporter = InMemoryLogRecordExporter()
     provider = LoggerProvider()

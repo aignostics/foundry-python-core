@@ -54,10 +54,11 @@ dependencies = [
     "fastapi>=0.110,<1",
     "httpx2>=2.2.0,<3",
     "loguru>=0.7,<1",
-    "opentelemetry-sdk>=1.27,<1.46",
+    "opentelemetry-sdk>=1.46,<2",  # >=1.46: first version with the public opentelemetry.sdk.logs module
     "opentelemetry-exporter-otlp-proto-grpc>=1.27,<2",
     "opentelemetry-instrumentation-fastapi>=0.48b0,<1",
     "opentelemetry-instrumentation-httpx>=0.48b0,<1",
+    "opentelemetry-instrumentation-logging>=0.67b1,<1",  # LoggingHandler moved here from the SDK in 1.46
     "opentelemetry-instrumentation-sqlalchemy>=0.48b0,<1",
     "opentelemetry-resourcedetector-gcp>=1.12.0a0,<2",
     "PyJWT>=2.10,<3",
