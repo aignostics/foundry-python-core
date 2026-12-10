@@ -19,7 +19,6 @@ jobs:
     permissions:
       attestations: write
       contents: read
-      id-token: write
       packages: write
     secrets:
       BETTERSTACK_HEARTBEAT_URL_DAILY: ${{ secrets.BETTERSTACK_HEARTBEAT_URL_DAILY_PRODUCTION }}

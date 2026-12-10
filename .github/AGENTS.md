@@ -105,13 +105,11 @@ Cancels in-progress runs for same branch
 * Unit tests (parallel)
 * Integration tests (parallel)
 * E2E tests
-* Coverage reporting (Codecov + SonarCloud)
+* Coverage reporting (SonarCloud)
 
 **Secrets required**:
 
 * `SONAR_TOKEN`
-
-Codecov needs no secret: the upload uses OIDC, and the job needs `id-token: write`.
 
 ## Reusable Workflows
 
@@ -162,7 +160,7 @@ Codecov needs no secret: the upload uses OIDC, and the job needs `id-token: writ
    * `mise run test_unit`
    * `mise run test_integration`
    * `mise run test_e2e`
-3. Upload coverage to Codecov and SonarCloud
+3. Upload coverage to SonarCloud
 
 ## Claude Code Integration
 

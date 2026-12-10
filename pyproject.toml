@@ -9,7 +9,6 @@ license = { file = "LICENSE" }
 keywords = [
     "aignostics-foundry-core",
     "act",
-    "codecov",
     "copier",
     "cyclonedx",
     "detect-secrets",
