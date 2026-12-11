@@ -72,6 +72,9 @@ dependencies = [
     "sqlalchemy[postgresql-psycopgbinary,asyncio]>=2.0.31,<3",  # >=2.0.31: first version with postgresql-psycopgbinary extra
     "chancy[cron]>=0.25.1,<1",
     "nicegui>=4,<5",
+    # nicegui imports orjson, which has unpatched CVEs (Trail of Bits, 2026-12-10). The [orjson] extra
+    # makes every "import orjson" load meteorjson, also in projects that depend on this package.
+    "meteorjson[orjson]>=3.13,<4",
     "truststore>=0.9,<1",
     "typer>=0.14,<1",
     "starlette>=1.3.1",
@@ -119,6 +122,13 @@ override-dependencies = [ # https://github.com/astral-sh/uv/issues/4422
     "authlib>=1.9.1",       # fix for CVE-2026-96760, CVE-2026-114614 to CVE-2026-114620
     "msgpack>=1.2.3",       # fix for CVE-2026-114613
 ]
+exclude-dependencies = ["orjson"] # meteorjson[orjson] replaces it, see dependencies
+
+# meteorjson and its orjson shim were published 2026-12-09, inside the 5-day wait.
+# Remove these entries on or after 2026-12-14.
+[tool.uv.exclude-newer-package]
+meteorjson = "2026-12-10T00:00:00Z"
+meteorjson-orjson = "2026-12-10T00:00:00Z"
 
 [project.urls]
 Homepage = "https://github.com/aignostics/foundry-python-core"
@@ -320,4 +330,5 @@ package_module_name_map = { "httpx2" = ["httpx"] }
 "DEP002" = [
     "asyncpg",
     "auth0-fastapi",
+    "meteorjson",  # loaded through its orjson import hook, never imported by name
 ]
