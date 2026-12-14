@@ -18,6 +18,7 @@ exclude-newer-span = "P5D"
 [options.exclude-newer-package]
 meteorjson = "2026-12-10T00:00:00Z"
 meteorjson-orjson = "2026-12-10T00:00:00Z"
+nicegui = "2026-12-12T00:00:00Z"
 
 [manifest]
 overrides = [
@@ -106,7 +107,7 @@ requires-dist = [
     { name = "httpx2", specifier = ">=2.2.0,<3" },
     { name = "loguru", specifier = ">=0.7,<1" },
     { name = "meteorjson", extras = ["orjson"], specifier = ">=3.13,<4" },
-    { name = "nicegui", specifier = ">=4,<5" },
+    { name = "nicegui", specifier = ">=4.2.0,<5" },
     { name = "opentelemetry-exporter-otlp-proto-grpc", specifier = ">=1.27,<2" },
     { name = "opentelemetry-instrumentation-fastapi", specifier = ">=0.48b0,<1" },
     { name = "opentelemetry-instrumentation-httpx", specifier = ">=0.48b0,<1" },
@@ -2260,13 +2261,12 @@ wheels = [
 
 [[package]]
 name = "nicegui"
-version = "4.0.0"
+version = "4.2.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "aiofiles" },
     { name = "aiohttp" },
     { name = "anyio" },
-    { name = "certifi" },
     { name = "docutils" },
     { name = "fastapi" },
     { name = "h11" },
@@ -2276,6 +2276,7 @@ dependencies = [
     { name = "itsdangerous" },
     { name = "jinja2" },
     { name = "markdown2" },
+    { name = "meteorjson", marker = "platform_machine != 'i386' and platform_machine != 'i686' and platform_python_implementation != 'PyPy'" },
     { name = "multidict" },
     { name = "pydantic-core" },
     { name = "pygments" },
@@ -2286,9 +2287,9 @@ dependencies = [
     { name = "tinycss2" },
     { name = "uvicorn", extra = ["standard"] },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/c3/76/3a89c1f2b78a5669b29f4a42dba01f47b017283ae10dc71155723604139e/nicegui-4.0.0.tar.gz", hash = "sha256:5d064462ad270b4a7756f641856a4ff0273a4d1786b4fc6a0b27958cc3ae16e3", size = 21434642, upload-time = "2026-11-04T15:24:49.478Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/34/a8/8b137a6699da2c16e5d0df4fd9f16d8f01b40480a6a882c0d118c09a54cb/nicegui-4.2.0.tar.gz", hash = "sha256:9150a2325c9025c262f0115a2234dd70c48de000f3688ed53bf4f86a56f123a2", size = 21448742, upload-time = "2026-12-11T14:46:01.554Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/ff/a0/f3680dad832f9a2821a771cac5f36c163a1530bcf86c66d3e3d9c6359918/nicegui-4.0.0-py3-none-any.whl", hash = "sha256:df997c07d638b2669159ac30b472a750c719a525cdff97a185d18339e1eda1de", size = 8216541, upload-time = "2026-11-04T15:24:45.068Z" },
+    { url = "https://files.pythonhosted.org/packages/be/43/8ba0a8bcbcdede4eec2b5908220994b9e1bd5bc636ab220b1a5889fb887f/nicegui-4.2.0-py3-none-any.whl", hash = "sha256:1db6273da264ccd3db676549a1b4a88976c9d0e94fb65aa40d73c3d91bfdaab5", size = 8232038, upload-time = "2026-12-11T14:45:58.947Z" },
 ]
 
 [[package]]
