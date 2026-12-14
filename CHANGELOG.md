@@ -1,3 +1,11 @@
+## v0.18.2 (2026-12-14)
+
+### Fix
+
+- **deps**: remove the direct meteorjson[orjson] dependency ([623b515](https://github.com/aignostics/foundry-python-core/commit/623b515c17c5d43dd024ee38cbe0291b1ceaf1c8))
+- **deps**: require nicegui>=4.2.0 for GHSA-v8r2-w4jh-4x2g ([9715f75](https://github.com/aignostics/foundry-python-core/commit/9715f75ff4f9f1b8f7d334325e0dbe757e66250f))
+- **deps**: replace orjson with meteorjson (#172) ([3a42940](https://github.com/aignostics/foundry-python-core/commit/3a42940ada08b0b9a3102c37b0b5e43a3088cf1e))
+
 ## v0.18.1 (2026-12-10)
 
 ### Fix
