@@ -71,7 +71,7 @@ dependencies = [
     "sentry-sdk>=2.68.0,<3",
     "sqlalchemy[postgresql-psycopgbinary,asyncio]>=2.0.31,<3",  # >=2.0.31: first version with postgresql-psycopgbinary extra
     "chancy[cron]>=0.25.1,<1",
-    "nicegui>=4,<5",
+    "nicegui>=4.2.0,<5",  # >=4.2.0: fix for GHSA-v8r2-w4jh-4x2g (orjson in socket messages)
     # nicegui imports orjson, which has unpatched CVEs (Trail of Bits, 2026-12-10). The [orjson] extra
     # makes every "import orjson" load meteorjson, also in projects that depend on this package.
     "meteorjson[orjson]>=3.13,<4",
@@ -129,6 +129,9 @@ exclude-dependencies = ["orjson"] # meteorjson[orjson] replaces it, see dependen
 [tool.uv.exclude-newer-package]
 meteorjson = "2026-12-10T00:00:00Z"
 meteorjson-orjson = "2026-12-10T00:00:00Z"
+# nicegui 4.2.0 (fix for GHSA-v8r2-w4jh-4x2g) was published 2026-12-11, inside the 5-day wait.
+# Remove this entry on or after 2026-12-17.
+nicegui = "2026-12-12T00:00:00Z"
 
 [project.urls]
 Homepage = "https://github.com/aignostics/foundry-python-core"
